@@ -3,7 +3,7 @@
   █ THRESHOLDS 
 
     http_req_duration{kind:load}
-    ✓ 'p(95)<500' p(95)=233.85ms
+    ✓ 'p(95)<500' p(95)=53.48ms
 
     http_req_duration{operation:issue}
     ✓ 'max>=0' max=0s
@@ -15,7 +15,7 @@
     ✓ 'max>=0' max=0s
 
     http_req_duration{operation:list_middle_page}
-    ✓ 'max>=0' max=334.31ms
+    ✓ 'max>=0' max=60.42ms
 
     http_req_duration{operation:list_overdue}
     ✓ 'max>=0' max=0s
@@ -35,7 +35,7 @@
 
   █ TOTAL RESULTS 
 
-    checks_total.......: 1924    62.460527/s
+    checks_total.......: 1924    62.798973/s
     checks_succeeded...: 100.00% 1924 out of 1924
     checks_failed......: 0.00%   0 out of 1924
 
@@ -45,29 +45,29 @@
     ✓ list_middle_page: есть список и общее число
 
     HTTP
-    http_req_duration..................: avg=151.75ms min=2.81ms   med=142.88ms max=334.31ms p(90)=175.49ms p(95)=227ms    p(99)=319.22ms
-      { expected_response:true }.......: avg=151.75ms min=2.81ms   med=142.88ms max=334.31ms p(90)=175.49ms p(95)=227ms    p(99)=319.22ms
-      { kind:load }....................: avg=152.97ms min=112.61ms med=142.97ms max=334.31ms p(90)=175.7ms  p(95)=233.85ms p(99)=319.28ms
-      { operation:issue }..............: avg=0s       min=0s       med=0s       max=0s       p(90)=0s       p(95)=0s       p(99)=0s      
-      { operation:list_by_reader }.....: avg=0s       min=0s       med=0s       max=0s       p(90)=0s       p(95)=0s       p(99)=0s      
-      { operation:list_first_page }....: avg=0s       min=0s       med=0s       max=0s       p(90)=0s       p(95)=0s       p(99)=0s      
-      { operation:list_middle_page }...: avg=152.97ms min=112.61ms med=142.97ms max=334.31ms p(90)=175.7ms  p(95)=233.85ms p(99)=319.28ms
-      { operation:list_overdue }.......: avg=0s       min=0s       med=0s       max=0s       p(90)=0s       p(95)=0s       p(99)=0s      
-      { operation:loan_card }..........: avg=0s       min=0s       med=0s       max=0s       p(90)=0s       p(95)=0s       p(99)=0s      
-      { operation:return }.............: avg=0s       min=0s       med=0s       max=0s       p(90)=0s       p(95)=0s       p(99)=0s      
-      { operation:summary }............: avg=0s       min=0s       med=0s       max=0s       p(90)=0s       p(95)=0s       p(99)=0s      
+    http_req_duration..................: avg=42.66ms min=2.97ms  med=42.92ms max=63.27ms p(90)=51.16ms p(95)=53.8ms  p(99)=57.52ms
+      { expected_response:true }.......: avg=42.66ms min=2.97ms  med=42.92ms max=63.27ms p(90)=51.16ms p(95)=53.8ms  p(99)=57.52ms
+      { kind:load }....................: avg=42.61ms min=23.98ms med=42.9ms  max=60.42ms p(90)=51.1ms  p(95)=53.48ms p(99)=57.42ms
+      { operation:issue }..............: avg=0s      min=0s      med=0s      max=0s      p(90)=0s      p(95)=0s      p(99)=0s     
+      { operation:list_by_reader }.....: avg=0s      min=0s      med=0s      max=0s      p(90)=0s      p(95)=0s      p(99)=0s     
+      { operation:list_first_page }....: avg=0s      min=0s      med=0s      max=0s      p(90)=0s      p(95)=0s      p(99)=0s     
+      { operation:list_middle_page }...: avg=42.61ms min=23.98ms med=42.9ms  max=60.42ms p(90)=51.1ms  p(95)=53.48ms p(99)=57.42ms
+      { operation:list_overdue }.......: avg=0s      min=0s      med=0s      max=0s      p(90)=0s      p(95)=0s      p(99)=0s     
+      { operation:loan_card }..........: avg=0s      min=0s      med=0s      max=0s      p(90)=0s      p(95)=0s      p(99)=0s     
+      { operation:return }.............: avg=0s      min=0s      med=0s      max=0s      p(90)=0s      p(95)=0s      p(99)=0s     
+      { operation:summary }............: avg=0s      min=0s      med=0s      max=0s      p(90)=0s      p(95)=0s      p(99)=0s     
     http_req_failed....................: 0.00%  0 out of 973
       { kind:load }....................: 0.00%  0 out of 961
-    http_reqs..........................: 973    31.587366/s
+    http_reqs..........................: 973    31.758524/s
 
     EXECUTION
-    iteration_duration.................: avg=153.41ms min=117.98ms med=143.15ms max=335.98ms p(90)=176.55ms p(95)=235.54ms p(99)=321.67ms
-    iterations.........................: 961    31.1978/s
-    vus................................: 5      min=4        max=10 
+    iteration_duration.................: avg=43ms    min=23.98ms med=43.04ms max=62.34ms p(90)=51.59ms p(95)=54.54ms p(99)=57.83ms
+    iterations.........................: 961    31.366847/s
+    vus................................: 2      min=1        max=2  
     vus_max............................: 128    min=128      max=128
 
     NETWORK
-    data_received......................: 5.3 MB 173 kB/s
+    data_received......................: 5.3 MB 174 kB/s
     data_sent..........................: 227 kB 7.4 kB/s
 
 

@@ -3,31 +3,31 @@
   █ THRESHOLDS 
 
     http_req_duration{kind:load}
-    ✓ 'p(95)<500' p(95)=118.66ms
+    ✓ 'p(95)<500' p(95)=83.38ms
 
     http_req_duration{operation:issue}
-    ✓ 'max>=0' max=77.56ms
+    ✓ 'max>=0' max=106.79ms
 
     http_req_duration{operation:list_by_reader}
-    ✓ 'max>=0' max=54.02ms
+    ✓ 'max>=0' max=55.1ms
 
     http_req_duration{operation:list_first_page}
-    ✓ 'max>=0' max=167.54ms
+    ✓ 'max>=0' max=59.92ms
 
     http_req_duration{operation:list_middle_page}
-    ✓ 'max>=0' max=205.24ms
+    ✓ 'max>=0' max=66.27ms
 
     http_req_duration{operation:list_overdue}
-    ✓ 'max>=0' max=59.48ms
+    ✓ 'max>=0' max=66.17ms
 
     http_req_duration{operation:loan_card}
-    ✓ 'max>=0' max=41.08ms
+    ✓ 'max>=0' max=52.95ms
 
     http_req_duration{operation:return}
-    ✓ 'max>=0' max=65.95ms
+    ✓ 'max>=0' max=72.38ms
 
     http_req_duration{operation:summary}
-    ✓ 'max>=0' max=169.47ms
+    ✓ 'max>=0' max=149.79ms
 
     http_req_failed{kind:load}
     ✓ 'rate<0.01' rate=0.00%
@@ -35,18 +35,18 @@
 
   █ TOTAL RESULTS 
 
-    checks_total.......: 1733    56.31686/s
-    checks_succeeded...: 100.00% 1733 out of 1733
-    checks_failed......: 0.00%   0 out of 1733
+    checks_total.......: 1731    56.313757/s
+    checks_succeeded...: 100.00% 1731 out of 1731
+    checks_failed......: 0.00%   0 out of 1731
 
     ✓ вход: status 200
     ✓ вход: есть токен
+    ✓ list_first_page: status 200
+    ✓ list_first_page: есть список и общее число
     ✓ list_overdue: status 200
     ✓ list_overdue: есть список и общее число
     ✓ loan_card: status 200
     ✓ loan_card: карточка нужной выдачи со связанными записями
-    ✓ list_first_page: status 200
-    ✓ list_first_page: есть список и общее число
     ✓ list_by_reader: status 200
     ✓ list_by_reader: есть список и общее число
     ✓ return: 200 с закрытой выдачей или 409 по правилу
@@ -57,25 +57,25 @@
     ✓ list_middle_page: есть список и общее число
 
     HTTP
-    http_req_duration..................: avg=61.88ms  min=4.11ms   med=53ms     max=205.24ms p(90)=98.16ms  p(95)=118.37ms p(99)=136.16ms
-      { expected_response:true }.......: avg=61.88ms  min=4.11ms   med=53ms     max=205.24ms p(90)=98.16ms  p(95)=118.37ms p(99)=136.16ms
-      { kind:load }....................: avg=61.98ms  min=13.89ms  med=52.9ms   max=205.24ms p(90)=98.18ms  p(95)=118.66ms p(99)=136.33ms
-      { operation:issue }..............: avg=60.74ms  min=29.56ms  med=63.4ms   max=77.56ms  p(90)=72.01ms  p(95)=74.46ms  p(99)=75.89ms 
-      { operation:list_by_reader }.....: avg=38.86ms  min=24.21ms  med=38.31ms  max=54.02ms  p(90)=47.75ms  p(95)=49.39ms  p(99)=52.95ms 
-      { operation:list_first_page }....: avg=93.04ms  min=69.18ms  med=92.03ms  max=167.54ms p(90)=101.65ms p(95)=113.06ms p(99)=148.63ms
-      { operation:list_middle_page }...: avg=126.38ms min=108.88ms med=122.26ms max=205.24ms p(90)=133.41ms p(95)=137.92ms p(99)=203.31ms
-      { operation:list_overdue }.......: avg=45.57ms  min=28.97ms  med=46.11ms  max=59.48ms  p(90)=52.86ms  p(95)=55.05ms  p(99)=59.24ms 
-      { operation:loan_card }..........: avg=30.74ms  min=13.89ms  med=30.47ms  max=41.08ms  p(90)=38.66ms  p(95)=39.56ms  p(99)=40.59ms 
-      { operation:return }.............: avg=53.52ms  min=21.56ms  med=54.27ms  max=65.95ms  p(90)=63.02ms  p(95)=63.7ms   p(99)=64.39ms 
-      { operation:summary }............: avg=81ms     min=64.68ms  med=77.96ms  max=169.47ms p(90)=86.57ms  p(95)=112.11ms p(99)=156.25ms
-    http_req_failed....................: 0.00%  0 out of 973
-      { kind:load }....................: 0.00%  0 out of 961
-    http_reqs..........................: 973    31.619333/s
+    http_req_duration..................: avg=47.11ms  min=5ms     med=44.44ms  max=149.79ms p(90)=68.4ms   p(95)=82.25ms  p(99)=116.55ms
+      { expected_response:true }.......: avg=47.11ms  min=5ms     med=44.44ms  max=149.79ms p(90)=68.4ms   p(95)=82.25ms  p(99)=116.55ms
+      { kind:load }....................: avg=47.01ms  min=20.56ms med=44.28ms  max=149.79ms p(90)=68.42ms  p(95)=83.38ms  p(99)=116.71ms
+      { operation:issue }..............: avg=61.77ms  min=27.87ms med=63.73ms  max=106.79ms p(90)=78.81ms  p(95)=80.07ms  p(99)=84.5ms  
+      { operation:list_by_reader }.....: avg=38.96ms  min=23.88ms med=41.07ms  max=55.1ms   p(90)=49ms     p(95)=50.66ms  p(99)=53.63ms 
+      { operation:list_first_page }....: avg=41.74ms  min=27.22ms med=42.42ms  max=59.92ms  p(90)=52.69ms  p(95)=53.71ms  p(99)=56.45ms 
+      { operation:list_middle_page }...: avg=42.16ms  min=29.92ms med=39.22ms  max=66.27ms  p(90)=54.37ms  p(95)=56.54ms  p(99)=63.08ms 
+      { operation:list_overdue }.......: avg=43.67ms  min=27.59ms med=46.09ms  max=66.17ms  p(90)=53.81ms  p(95)=55.09ms  p(99)=62.59ms 
+      { operation:loan_card }..........: avg=34.64ms  min=20.56ms med=36.65ms  max=52.95ms  p(90)=45.42ms  p(95)=46.73ms  p(99)=49.73ms 
+      { operation:return }.............: avg=56.74ms  min=23.51ms med=59.19ms  max=72.38ms  p(90)=69.7ms   p(95)=71.12ms  p(99)=72.25ms 
+      { operation:summary }............: avg=103.84ms min=78.27ms med=102.09ms max=149.79ms p(90)=124.12ms p(95)=130.31ms p(99)=143.53ms
+    http_req_failed....................: 0.00%  0 out of 972
+      { kind:load }....................: 0.00%  0 out of 960
+    http_reqs..........................: 972    31.62159/s
 
     EXECUTION
-    iteration_duration.................: avg=62.28ms  min=13.89ms  med=53.46ms  max=206.76ms p(90)=98.41ms  p(95)=118.67ms p(99)=138.17ms
-    iterations.........................: 961    31.229372/s
-    vus................................: 2      min=1        max=3  
+    iteration_duration.................: avg=47.47ms  min=21.1ms  med=44.78ms  max=149.79ms p(90)=69.22ms  p(95)=84.45ms  p(99)=116.75ms
+    iterations.........................: 960    31.2312/s
+    vus................................: 1      min=1        max=3  
     vus_max............................: 128    min=128      max=128
 
     NETWORK

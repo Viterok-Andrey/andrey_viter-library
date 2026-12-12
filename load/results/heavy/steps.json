@@ -5,41 +5,41 @@
     {
       "rate": 2.0,
       "k6_exit_code": 0,
-      "median": 129.45295,
-      "p95": 153.88898,
-      "max": 164.2252,
+      "median": 49.4333,
+      "p95": 60.437725,
+      "max": 61.0001,
       "error_pct": 0,
       "requests": 60,
       "dropped": 0,
-      "actual_rate": 1.9541622963183967,
+      "actual_rate": 1.9616115560890703,
       "checks_pct": 100,
       "operations": {
         "list_middle_page": {
-          "med": 129.45295,
-          "p95": 153.88898,
-          "max": 164.2252
+          "med": 49.4333,
+          "p95": 60.437725,
+          "max": 61.0001
         }
       },
       "resources": {
         "system_cpu": {
-          "median": 14.4,
-          "max": 20.0
+          "median": 11.1,
+          "max": 15.6
         },
         "app_cpu": {
-          "median": 1.6,
-          "max": 19.7
+          "median": 2.3,
+          "max": 13.6
         },
         "app_mem_mb": {
-          "median": 87.7,
-          "max": 88.9
+          "median": 150.7,
+          "max": 151.6
         },
         "db_cpu": {
-          "median": 20.8,
-          "max": 23.9
+          "median": 4.2,
+          "max": 7.5
         },
         "db_mem_mb": {
-          "median": 67.9,
-          "max": 68.5
+          "median": 183.5,
+          "max": 190.4
         },
         "conn_total": {
           "median": 0,
@@ -55,48 +55,48 @@
     {
       "rate": 8.0,
       "k6_exit_code": 0,
-      "median": 106.2157,
-      "p95": 135.2322,
-      "max": 186.0275,
+      "median": 52.565,
+      "p95": 60.9755,
+      "max": 71.1567,
       "error_pct": 0,
       "requests": 241,
       "dropped": 0,
-      "actual_rate": 7.833729768275511,
+      "actual_rate": 7.8560458676770075,
       "checks_pct": 100,
       "operations": {
         "list_middle_page": {
-          "med": 106.2157,
-          "p95": 135.2322,
-          "max": 186.0275
+          "med": 52.565,
+          "p95": 60.9755,
+          "max": 71.1567
         }
       },
       "resources": {
         "system_cpu": {
-          "median": 17.9,
-          "max": 24.9
+          "median": 13.8,
+          "max": 20.1
         },
         "app_cpu": {
-          "median": 3.9,
-          "max": 15.5
+          "median": 7.0,
+          "max": 19.7
         },
         "app_mem_mb": {
-          "median": 79.1,
-          "max": 89.2
+          "median": 151.7,
+          "max": 151.7
         },
         "db_cpu": {
-          "median": 65.0,
-          "max": 89.0
+          "median": 19.6,
+          "max": 21.0
         },
         "db_mem_mb": {
-          "median": 75.2,
-          "max": 79.2
+          "median": 183.3,
+          "max": 185.3
         },
         "conn_total": {
-          "median": 1,
+          "median": 0,
           "max": 1
         },
         "conn_active": {
-          "median": 1,
+          "median": 0,
           "max": 1
         }
       },
@@ -105,99 +105,299 @@
     {
       "rate": 32.0,
       "k6_exit_code": 0,
-      "median": 142.975,
-      "p95": 233.8558,
-      "max": 334.3134,
+      "median": 42.9065,
+      "p95": 53.4866,
+      "max": 60.4239,
       "error_pct": 0,
       "requests": 961,
       "dropped": 0,
-      "actual_rate": 31.19779968573914,
+      "actual_rate": 31.366846910709114,
       "checks_pct": 100,
       "operations": {
         "list_middle_page": {
-          "med": 142.975,
-          "p95": 233.8558,
-          "max": 334.3134
+          "med": 42.9065,
+          "p95": 53.4866,
+          "max": 60.4239
         }
       },
       "resources": {
         "system_cpu": {
-          "median": 39.4,
-          "max": 63.2
+          "median": 19.2,
+          "max": 31.0
         },
         "app_cpu": {
-          "median": 23.3,
-          "max": 46.9
+          "median": 19.1,
+          "max": 28.4
         },
         "app_mem_mb": {
-          "median": 87.5,
-          "max": 87.7
+          "median": 157.7,
+          "max": 157.7
         },
         "db_cpu": {
-          "median": 371.2,
-          "max": 609.6
+          "median": 52.5,
+          "max": 71.1
         },
         "db_mem_mb": {
-          "median": 101.4,
-          "max": 113.8
+          "median": 185.0,
+          "max": 186.1
         },
         "conn_total": {
-          "median": 4,
-          "max": 5
+          "median": 1,
+          "max": 2
         },
         "conn_active": {
-          "median": 4,
-          "max": 5
+          "median": 0,
+          "max": 1
         }
       },
       "passed": true
     },
     {
       "rate": 64.0,
-      "k6_exit_code": 99,
-      "median": 575.8495,
-      "p95": 1304.1325,
-      "max": 1960.285,
+      "k6_exit_code": 0,
+      "median": 40.057900000000004,
+      "p95": 52.3523,
+      "max": 130.1739,
       "error_pct": 0,
-      "requests": 1921,
+      "requests": 1920,
       "dropped": 0,
-      "actual_rate": 62.28059484212344,
+      "actual_rate": 62.80415015450426,
       "checks_pct": 100,
       "operations": {
         "list_middle_page": {
-          "med": 575.8495,
-          "p95": 1304.1325,
-          "max": 1960.285
+          "med": 40.057900000000004,
+          "p95": 52.3523,
+          "max": 130.1739
         }
       },
       "resources": {
         "system_cpu": {
-          "median": 99.9,
-          "max": 100.0
+          "median": 29.5,
+          "max": 40.9
         },
         "app_cpu": {
-          "median": 70.5,
-          "max": 80.5
+          "median": 57.2,
+          "max": 64.1
         },
         "app_mem_mb": {
-          "median": 99.6,
-          "max": 108.1
+          "median": 114.9,
+          "max": 161.5
         },
         "db_cpu": {
-          "median": 1544.0,
-          "max": 1572.5
+          "median": 99.5,
+          "max": 113.3
         },
         "db_mem_mb": {
-          "median": 351.7,
-          "max": 413.6
+          "median": 187.0,
+          "max": 188.8
         },
         "conn_total": {
-          "median": 35,
-          "max": 40
+          "median": 1,
+          "max": 2
         },
         "conn_active": {
-          "median": 32,
-          "max": 39
+          "median": 0,
+          "max": 1
+        }
+      },
+      "passed": true
+    },
+    {
+      "rate": 128.0,
+      "k6_exit_code": 0,
+      "median": 37.094,
+      "p95": 53.3223,
+      "max": 128.9072,
+      "error_pct": 0,
+      "requests": 3841,
+      "dropped": 0,
+      "actual_rate": 125.3958170710803,
+      "checks_pct": 100,
+      "operations": {
+        "list_middle_page": {
+          "med": 37.094,
+          "p95": 53.3223,
+          "max": 128.9072
+        }
+      },
+      "resources": {
+        "system_cpu": {
+          "median": 40.7,
+          "max": 49.1
+        },
+        "app_cpu": {
+          "median": 87.3,
+          "max": 153.1
+        },
+        "app_mem_mb": {
+          "median": 134.3,
+          "max": 147.1
+        },
+        "db_cpu": {
+          "median": 191.8,
+          "max": 268.8
+        },
+        "db_mem_mb": {
+          "median": 190.0,
+          "max": 192.4
+        },
+        "conn_total": {
+          "median": 1,
+          "max": 3
+        },
+        "conn_active": {
+          "median": 1,
+          "max": 2
+        }
+      },
+      "passed": true
+    },
+    {
+      "rate": 160.0,
+      "k6_exit_code": 0,
+      "median": 41.0342,
+      "p95": 108.8932,
+      "max": 182.658,
+      "error_pct": 0,
+      "requests": 4801,
+      "dropped": 0,
+      "actual_rate": 156.98279294309341,
+      "checks_pct": 100,
+      "operations": {
+        "list_middle_page": {
+          "med": 41.0342,
+          "p95": 108.8932,
+          "max": 182.658
+        }
+      },
+      "resources": {
+        "system_cpu": {
+          "median": 60.5,
+          "max": 90.1
+        },
+        "app_cpu": {
+          "median": 166.6,
+          "max": 203.8
+        },
+        "app_mem_mb": {
+          "median": 139.1,
+          "max": 139.4
+        },
+        "db_cpu": {
+          "median": 274.3,
+          "max": 347.4
+        },
+        "db_mem_mb": {
+          "median": 192.9,
+          "max": 199.8
+        },
+        "conn_total": {
+          "median": 3,
+          "max": 8
+        },
+        "conn_active": {
+          "median": 2,
+          "max": 5
+        }
+      },
+      "passed": true
+    },
+    {
+      "rate": 192.0,
+      "k6_exit_code": 0,
+      "median": 45.653999999999996,
+      "p95": 107.12316000000004,
+      "max": 200.9016,
+      "error_pct": 0,
+      "requests": 5760,
+      "dropped": 0,
+      "actual_rate": 188.71536503792967,
+      "checks_pct": 100,
+      "operations": {
+        "list_middle_page": {
+          "med": 45.653999999999996,
+          "p95": 107.12316000000004,
+          "max": 200.9016
+        }
+      },
+      "resources": {
+        "system_cpu": {
+          "median": 56.7,
+          "max": 68.9
+        },
+        "app_cpu": {
+          "median": 198.4,
+          "max": 211.7
+        },
+        "app_mem_mb": {
+          "median": 150.2,
+          "max": 150.3
+        },
+        "db_cpu": {
+          "median": 313.8,
+          "max": 354.9
+        },
+        "db_mem_mb": {
+          "median": 194.5,
+          "max": 200.1
+        },
+        "conn_total": {
+          "median": 4,
+          "max": 8
+        },
+        "conn_active": {
+          "median": 1,
+          "max": 3
+        }
+      },
+      "passed": true
+    },
+    {
+      "rate": 256.0,
+      "k6_exit_code": 99,
+      "median": 5299.7195,
+      "p95": 8643.6396,
+      "max": 10199.7398,
+      "error_pct": 4.765281520351723,
+      "requests": 7051,
+      "dropped": 630,
+      "actual_rate": 183.08668472133513,
+      "checks_pct": 95.23539421440726,
+      "operations": {
+        "list_middle_page": {
+          "med": 5299.7195,
+          "p95": 8643.6396,
+          "max": 10199.7398
+        }
+      },
+      "resources": {
+        "system_cpu": {
+          "median": 61.5,
+          "max": 69.5
+        },
+        "app_cpu": {
+          "median": 208.8,
+          "max": 246.8
+        },
+        "app_mem_mb": {
+          "median": 210.0,
+          "max": 253.6
+        },
+        "db_cpu": {
+          "median": 313.8,
+          "max": 472.9
+        },
+        "db_mem_mb": {
+          "median": 200.4,
+          "max": 231.3
+        },
+        "conn_total": {
+          "median": 6,
+          "max": 26
+        },
+        "conn_active": {
+          "median": 1,
+          "max": 11
         }
       },
       "passed": false

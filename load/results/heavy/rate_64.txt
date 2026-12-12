@@ -3,7 +3,7 @@
   █ THRESHOLDS 
 
     http_req_duration{kind:load}
-    ✗ 'p(95)<500' p(95)=1.3s
+    ✓ 'p(95)<500' p(95)=52.35ms
 
     http_req_duration{operation:issue}
     ✓ 'max>=0' max=0s
@@ -15,7 +15,7 @@
     ✓ 'max>=0' max=0s
 
     http_req_duration{operation:list_middle_page}
-    ✓ 'max>=0' max=1.96s
+    ✓ 'max>=0' max=130.17ms
 
     http_req_duration{operation:list_overdue}
     ✓ 'max>=0' max=0s
@@ -35,9 +35,9 @@
 
   █ TOTAL RESULTS 
 
-    checks_total.......: 3844    124.626032/s
-    checks_succeeded...: 100.00% 3844 out of 3844
-    checks_failed......: 0.00%   0 out of 3844
+    checks_total.......: 3842    125.673721/s
+    checks_succeeded...: 100.00% 3842 out of 3842
+    checks_failed......: 0.00%   0 out of 3842
 
     ✓ вход: status 200
     ✓ вход: есть токен
@@ -45,31 +45,30 @@
     ✓ list_middle_page: есть список и общее число
 
     HTTP
-    http_req_duration..................: avg=617.5ms  min=4.24ms   med=572.67ms max=1.96s p(90)=1.15s p(95)=1.3s p(99)=1.56s
-      { expected_response:true }.......: avg=617.5ms  min=4.24ms   med=572.67ms max=1.96s p(90)=1.15s p(95)=1.3s p(99)=1.56s
-      { kind:load }....................: avg=621.02ms min=166.51ms med=575.84ms max=1.96s p(90)=1.15s p(95)=1.3s p(99)=1.56s
-      { operation:issue }..............: avg=0s       min=0s       med=0s       max=0s    p(90)=0s    p(95)=0s   p(99)=0s   
-      { operation:list_by_reader }.....: avg=0s       min=0s       med=0s       max=0s    p(90)=0s    p(95)=0s   p(99)=0s   
-      { operation:list_first_page }....: avg=0s       min=0s       med=0s       max=0s    p(90)=0s    p(95)=0s   p(99)=0s   
-      { operation:list_middle_page }...: avg=621.02ms min=166.51ms med=575.84ms max=1.96s p(90)=1.15s p(95)=1.3s p(99)=1.56s
-      { operation:list_overdue }.......: avg=0s       min=0s       med=0s       max=0s    p(90)=0s    p(95)=0s   p(99)=0s   
-      { operation:loan_card }..........: avg=0s       min=0s       med=0s       max=0s    p(90)=0s    p(95)=0s   p(99)=0s   
-      { operation:return }.............: avg=0s       min=0s       med=0s       max=0s    p(90)=0s    p(95)=0s   p(99)=0s   
-      { operation:summary }............: avg=0s       min=0s       med=0s       max=0s    p(90)=0s    p(95)=0s   p(99)=0s   
-    http_req_failed....................: 0.00%  0 out of 1933
-      { kind:load }....................: 0.00%  0 out of 1921
-    http_reqs..........................: 1933   62.669646/s
+    http_req_duration..................: avg=40.08ms min=3.71ms  med=40.12ms max=130.17ms p(90)=49.87ms p(95)=52.36ms p(99)=57.06ms
+      { expected_response:true }.......: avg=40.08ms min=3.71ms  med=40.12ms max=130.17ms p(90)=49.87ms p(95)=52.36ms p(99)=57.06ms
+      { kind:load }....................: avg=40.06ms min=18.54ms med=40.05ms max=130.17ms p(90)=49.86ms p(95)=52.35ms p(99)=56.95ms
+      { operation:issue }..............: avg=0s      min=0s      med=0s      max=0s       p(90)=0s      p(95)=0s      p(99)=0s     
+      { operation:list_by_reader }.....: avg=0s      min=0s      med=0s      max=0s       p(90)=0s      p(95)=0s      p(99)=0s     
+      { operation:list_first_page }....: avg=0s      min=0s      med=0s      max=0s       p(90)=0s      p(95)=0s      p(99)=0s     
+      { operation:list_middle_page }...: avg=40.06ms min=18.54ms med=40.05ms max=130.17ms p(90)=49.86ms p(95)=52.35ms p(99)=56.95ms
+      { operation:list_overdue }.......: avg=0s      min=0s      med=0s      max=0s       p(90)=0s      p(95)=0s      p(99)=0s     
+      { operation:loan_card }..........: avg=0s      min=0s      med=0s      max=0s       p(90)=0s      p(95)=0s      p(99)=0s     
+      { operation:return }.............: avg=0s      min=0s      med=0s      max=0s       p(90)=0s      p(95)=0s      p(99)=0s     
+      { operation:summary }............: avg=0s      min=0s      med=0s      max=0s       p(90)=0s      p(95)=0s      p(99)=0s     
+    http_req_failed....................: 0.00%  0 out of 1932
+      { kind:load }....................: 0.00%  0 out of 1920
+    http_reqs..........................: 1932   63.196676/s
 
     EXECUTION
-    iteration_duration.................: avg=621.61ms min=166.51ms med=576.2ms  max=1.96s p(90)=1.15s p(95)=1.3s p(99)=1.56s
-    iterations.........................: 1921   62.280595/s
-    vus................................: 16     min=12        max=69 
+    iteration_duration.................: avg=40.48ms min=18.54ms med=40.43ms max=130.69ms p(90)=50.32ms p(95)=52.94ms p(99)=58.93ms
+    iterations.........................: 1920   62.80415/s
+    vus................................: 3      min=2         max=4  
     vus_max............................: 256    min=256       max=256
 
     NETWORK
-    data_received......................: 10 MB  337 kB/s
-    data_sent..........................: 451 kB 15 kB/s
+    data_received......................: 10 MB  340 kB/s
+    data_sent..........................: 450 kB 15 kB/s
 
 
 
-time="2026-11-18T13:58:06+03:00" level=error msg="thresholds on metrics 'http_req_duration{kind:load}' have been crossed"

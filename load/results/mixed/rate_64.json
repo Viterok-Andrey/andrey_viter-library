@@ -1,369 +1,241 @@
 {
-    "root_group": {
-        "name": "",
-        "path": "",
-        "id": "d41d8cd98f00b204e9800998ecf8427e",
-        "groups": {
-            "setup": {
-                "checks": {
-                    "вход: status 200": {
-                        "fails": 0,
-                        "name": "вход: status 200",
-                        "path": "::setup::вход: status 200",
-                        "id": "d5f47d9bc3d908fd2ad9ca0ce44adeb5",
-                        "passes": 1
-                    },
-                    "вход: есть токен": {
-                        "fails": 0,
-                        "name": "вход: есть токен",
-                        "path": "::setup::вход: есть токен",
-                        "id": "81abbed0062baf374c6d0147f9e09f18",
-                        "passes": 1
-                    }
-                },
-                "name": "setup",
-                "path": "::setup",
-                "id": "5c0f8025f7e0b6654089e5b00e950f1a",
-                "groups": {}
-            }
-        },
-        "checks": {
-            "list_overdue: status 200": {
-                "name": "list_overdue: status 200",
-                "path": "::list_overdue: status 200",
-                "id": "bf7f8d06e70e7f5b80f4527e06460f26",
-                "passes": 289,
-                "fails": 0
-            },
-            "list_overdue: есть список и общее число": {
-                "path": "::list_overdue: есть список и общее число",
-                "id": "e049fca2fde004640b738af465d99bb8",
-                "passes": 289,
-                "fails": 0,
-                "name": "list_overdue: есть список и общее число"
-            },
-            "loan_card: status 200": {
-                "fails": 0,
-                "name": "loan_card: status 200",
-                "path": "::loan_card: status 200",
-                "id": "07d193c292985c6b0fc5d7180930858a",
-                "passes": 385
-            },
-            "loan_card: карточка нужной выдачи со связанными записями": {
-                "passes": 385,
-                "fails": 0,
-                "name": "loan_card: карточка нужной выдачи со связанными записями",
-                "path": "::loan_card: карточка нужной выдачи со связанными записями",
-                "id": "5cc150170d0704394635b8036c69e6eb"
-            },
-            "list_by_reader: status 200": {
-                "path": "::list_by_reader: status 200",
-                "id": "93799a2f8785d509de3ff7308b186c99",
-                "passes": 191,
-                "fails": 0,
-                "name": "list_by_reader: status 200"
-            },
-            "list_by_reader: есть список и общее число": {
-                "name": "list_by_reader: есть список и общее число",
-                "path": "::list_by_reader: есть список и общее число",
-                "id": "a2ba6a0d9899dfc00c9bdff3e88c2ccf",
-                "passes": 191,
-                "fails": 0
-            },
-            "return: 200 с закрытой выдачей или 409 по правилу": {
-                "passes": 192,
-                "fails": 0,
-                "name": "return: 200 с закрытой выдачей или 409 по правилу",
-                "path": "::return: 200 с закрытой выдачей или 409 по правилу",
-                "id": "17aa0437f70ef87f1e1d6099d6b274f7"
-            },
-            "list_first_page: status 200": {
-                "name": "list_first_page: status 200",
-                "path": "::list_first_page: status 200",
-                "id": "6ee37e79bd7ce30eb915d1e11ab1acab",
-                "passes": 481,
-                "fails": 0
-            },
-            "list_first_page: есть список и общее число": {
-                "name": "list_first_page: есть список и общее число",
-                "path": "::list_first_page: есть список и общее число",
-                "id": "6f8c26ebadc0217a47b934db69fc463a",
-                "passes": 481,
-                "fails": 0
-            },
-            "issue: 201 с выдачей или 409 по правилу": {
-                "name": "issue: 201 с выдачей или 409 по правилу",
-                "path": "::issue: 201 с выдачей или 409 по правилу",
-                "id": "8fbe725fb4fa62338c15ac79ed682d5d",
-                "passes": 191,
-                "fails": 0
-            },
-            "summary: status 200": {
-                "path": "::summary: status 200",
-                "id": "83c0b84a56df1e8b630e2a1e902dab90",
-                "passes": 96,
-                "fails": 0,
-                "name": "summary: status 200"
-            },
-            "summary: счётчики и топ книг": {
-                "name": "summary: счётчики и топ книг",
-                "path": "::summary: счётчики и топ книг",
-                "id": "4746ec1c844c68f71f7eb7fa3955a548",
-                "passes": 96,
-                "fails": 0
-            },
-            "list_middle_page: status 200": {
-                "name": "list_middle_page: status 200",
-                "path": "::list_middle_page: status 200",
-                "id": "1d52bb725ab25a03d6d20a7368c82316",
-                "passes": 96,
-                "fails": 0
-            },
-            "list_middle_page: есть список и общее число": {
-                "fails": 0,
-                "name": "list_middle_page: есть список и общее число",
-                "path": "::list_middle_page: есть список и общее число",
-                "id": "513bbcca9f2dcbc2f4d4c9bd72a59aa1",
-                "passes": 96
-            }
-        }
-    },
     "metrics": {
-        "http_req_connecting": {
-            "med": 0,
-            "max": 2.2396,
-            "p(90)": 0.52578,
-            "p(95)": 0.9624199999999973,
-            "p(99)": 1.4163240000000017,
-            "avg": 0.10454893947232269,
-            "min": 0
-        },
-        "vus_max": {
-            "value": 256,
-            "min": 256,
-            "max": 256
-        },
-        "http_reqs": {
-            "count": 1933,
-            "rate": 62.745552634668385
-        },
-        "http_req_sending": {
-            "p(95)": 0,
-            "p(99)": 0.32834800000000186,
-            "avg": 0.00547087428867046,
-            "min": 0,
-            "med": 0,
-            "max": 0.6076,
-            "p(90)": 0
-        },
-        "http_req_duration{operation:list_by_reader}": {
-            "p(99)": 52.64232,
-            "avg": 36.895913612565444,
-            "min": 19.552,
-            "med": 37.9677,
-            "max": 81.7987,
-            "p(90)": 46.337,
-            "p(95)": 47.3809,
-            "thresholds": {
-                "max>=0": false
-            }
-        },
-        "http_req_duration{operation:list_overdue}": {
-            "med": 43.706,
-            "max": 105.2126,
-            "p(90)": 52.799479999999996,
-            "p(95)": 54.64376,
-            "p(99)": 66.18602800000001,
-            "avg": 43.3594491349481,
-            "min": 28.6769,
-            "thresholds": {
-                "max>=0": false
-            }
-        },
-        "checks": {
-            "passes": 3461,
-            "fails": 0,
-            "value": 1
-        },
-        "http_req_duration{operation:return}": {
-            "p(90)": 50.20579,
-            "p(95)": 57.827174999999976,
-            "p(99)": 61.83366900000001,
-            "avg": 35.101409374999996,
-            "min": 16.6314,
-            "med": 34.30085,
-            "max": 80.1727,
-            "thresholds": {
-                "max>=0": false
-            }
-        },
-        "http_req_duration{operation:issue}": {
-            "med": 61.8383,
-            "max": 126.047,
-            "p(90)": 72.4174,
-            "p(95)": 74.55175,
-            "p(99)": 81.10392999999999,
-            "avg": 60.125004188481675,
-            "min": 27.4293,
-            "thresholds": {
-                "max>=0": false
-            }
-        },
-        "iterations": {
-            "count": 1921,
-            "rate": 62.356030321364706
-        },
-        "data_received": {
-            "count": 6493679,
-            "rate": 210786.07216096265
-        },
-        "http_req_duration{expected_response:true}": {
-            "p(99)": 191.53995600000002,
-            "avg": 64.07583781686483,
-            "min": 3.7707,
-            "med": 48.1181,
-            "max": 302.4388,
-            "p(90)": 113.60683999999999,
-            "p(95)": 130.8475
-        },
-        "http_req_waiting": {
-            "min": 3.7707,
-            "med": 47.5796,
-            "max": 301.9282,
-            "p(90)": 112.64620000000001,
-            "p(95)": 129.88631999999996,
-            "p(99)": 191.2805960000001,
-            "avg": 63.35635463010859
-        },
-        "vus": {
-            "value": 3,
-            "min": 2,
-            "max": 6
-        },
-        "http_req_duration{kind:load}": {
-            "p(90)": 113.6368,
-            "p(95)": 130.8973,
-            "p(99)": 191.58096,
-            "avg": 64.11331322227991,
-            "min": 13.6817,
-            "med": 47.991,
-            "max": 302.4388,
-            "thresholds": {
-                "p(95)<500": false
-            }
-        },
-        "http_req_duration{operation:list_first_page}": {
-            "min": 79.0294,
-            "med": 103.8497,
-            "max": 233.9077,
-            "p(90)": 119.0579,
-            "p(95)": 143.2466,
-            "p(99)": 214.09275999999986,
-            "avg": 107.70560956340952,
-            "thresholds": {
-                "max>=0": false
-            }
-        },
-        "http_req_duration": {
-            "med": 48.1181,
-            "max": 302.4388,
-            "p(90)": 113.60683999999999,
-            "p(95)": 130.8475,
-            "p(99)": 191.53995600000002,
-            "avg": 64.07583781686483,
-            "min": 3.7707
-        },
-        "http_req_duration{operation:summary}": {
-            "p(90)": 102.3613,
-            "p(95)": 143.63565,
-            "p(99)": 205.832575,
-            "avg": 95.82599583333332,
-            "min": 74.3031,
-            "med": 90.499,
-            "max": 210.3598,
-            "thresholds": {
-                "max>=0": false
-            }
-        },
         "http_req_failed{kind:load}": {
             "passes": 0,
-            "fails": 1921,
+            "fails": 1920,
             "thresholds": {
                 "rate<0.01": false
             },
             "value": 0
         },
-        "http_req_duration{operation:list_middle_page}": {
-            "med": 134.8482,
-            "max": 302.4388,
-            "p(90)": 154.02875,
-            "p(95)": 178.921325,
-            "p(99)": 262.6366499999999,
-            "avg": 141.25324895833327,
-            "min": 115.1726,
+        "http_req_sending": {
+            "p(95)": 0,
+            "p(99)": 0,
+            "avg": 0.004844927536231883,
+            "min": 0,
+            "med": 0,
+            "max": 0.6276,
+            "p(90)": 0
+        },
+        "data_sent": {
+            "count": 456723,
+            "rate": 14935.43928009772
+        },
+        "http_req_duration{operation:list_overdue}": {
+            "max": 149.6365,
+            "p(90)": 51.08995,
+            "p(95)": 53.047895,
+            "p(99)": 55.375840000000004,
+            "avg": 38.12111805555554,
+            "min": 26.7522,
+            "med": 34.02355,
             "thresholds": {
                 "max>=0": false
             }
         },
-        "http_req_tls_handshaking": {
-            "p(99)": 0,
-            "avg": 0,
+        "http_req_waiting": {
+            "p(99)": 122.34742700000001,
+            "avg": 41.24942432712216,
+            "min": 2.1578,
+            "med": 33.77445,
+            "max": 259.5974,
+            "p(90)": 60.47855,
+            "p(95)": 94.03762499999998
+        },
+        "http_req_receiving": {
+            "p(99)": 1.6512230000000003,
+            "avg": 0.3662009834368527,
             "min": 0,
+            "med": 0,
+            "max": 4.1196,
+            "p(90)": 0.9895600000000001,
+            "p(95)": 1.0974149999999998
+        },
+        "http_req_blocked": {
+            "avg": 0.13099083850931684,
+            "min": 0,
+            "med": 0,
+            "max": 24.3702,
+            "p(90)": 0.5857000000000001,
+            "p(95)": 1.0666699999999998,
+            "p(99)": 1.2282180000000003
+        },
+        "http_req_duration{operation:loan_card}": {
+            "p(90)": 42.60168,
+            "p(95)": 44.45728,
+            "p(99)": 48.25174399999998,
+            "avg": 30.696919480519476,
+            "min": 19.5629,
+            "med": 25.4285,
+            "max": 167.5239,
+            "thresholds": {
+                "max>=0": false
+            }
+        },
+        "http_req_duration{operation:issue}": {
+            "p(99)": 106.15371999999996,
+            "avg": 60.009111518324616,
+            "min": 29.2626,
+            "med": 59.0537,
+            "max": 207.6161,
+            "p(90)": 76.6677,
+            "p(95)": 78.3769,
+            "thresholds": {
+                "max>=0": false
+            }
+        },
+        "http_req_duration{expected_response:true}": {
+            "p(95)": 94.75458499999999,
+            "p(99)": 122.34742700000001,
+            "avg": 41.62047023809524,
+            "min": 2.692,
+            "med": 34.25385,
+            "max": 259.5974,
+            "p(90)": 60.92475000000003
+        },
+        "http_req_tls_handshaking": {
             "med": 0,
             "max": 0,
             "p(90)": 0,
-            "p(95)": 0
-        },
-        "http_req_receiving": {
-            "avg": 0.714012312467667,
-            "min": 0,
-            "med": 0.4209,
-            "max": 7.7705,
-            "p(90)": 2.0288999999999997,
-            "p(95)": 2.9000799999999995,
-            "p(99)": 4.518060000000001
+            "p(95)": 0,
+            "p(99)": 0,
+            "avg": 0,
+            "min": 0
         },
         "iteration_duration": {
-            "p(99)": 195.17929999999993,
-            "avg": 64.46413607496082,
-            "min": 13.6817,
-            "med": 48.1357,
-            "max": 304.0139,
-            "p(90)": 113.6552,
-            "p(95)": 130.8973
+            "max": 259.5974,
+            "p(90)": 61.09459000000005,
+            "p(95)": 95.12204,
+            "p(99)": 122.927887,
+            "avg": 42.0260197916667,
+            "min": 19.5629,
+            "med": 34.7269
         },
-        "data_sent": {
-            "count": 456968,
-            "rate": 14833.269372146478
+        "vus_max": {
+            "min": 256,
+            "max": 256,
+            "value": 256
         },
         "http_req_failed": {
             "passes": 0,
-            "fails": 1933,
+            "fails": 1932,
             "value": 0
         },
-        "http_req_duration{operation:loan_card}": {
-            "avg": 28.03720077922075,
-            "min": 13.6817,
-            "med": 28.2953,
-            "max": 51.1791,
-            "p(90)": 37.1791,
-            "p(95)": 38.53267999999999,
-            "p(99)": 41.484051999999984,
+        "http_reqs": {
+            "count": 1932,
+            "rate": 63.17892615250118
+        },
+        "http_req_duration{operation:list_by_reader}": {
+            "med": 28.5288,
+            "max": 116.4015,
+            "p(90)": 45.4851,
+            "p(95)": 47.69905,
+            "p(99)": 52.51704,
+            "avg": 33.13190680628272,
+            "min": 23.3352,
             "thresholds": {
                 "max>=0": false
             }
         },
-        "http_req_blocked": {
-            "avg": 0.12944583548887734,
+        "http_req_duration{operation:list_middle_page}": {
+            "avg": 37.70937604166667,
+            "min": 29.4928,
+            "med": 34.39305,
+            "max": 54.4956,
+            "p(90)": 50.7251,
+            "p(95)": 52.583800000000004,
+            "p(99)": 53.28017,
+            "thresholds": {
+                "max>=0": false
+            }
+        },
+        "vus": {
+            "value": 3,
+            "min": 1,
+            "max": 4
+        },
+        "http_req_duration": {
+            "max": 259.5974,
+            "p(90)": 60.92475000000003,
+            "p(95)": 94.75458499999999,
+            "p(99)": 122.34742700000001,
+            "avg": 41.62047023809524,
+            "min": 2.692,
+            "med": 34.25385
+        },
+        "http_req_duration{operation:summary}": {
+            "max": 259.5974,
+            "p(90)": 123.05445,
+            "p(95)": 129.906575,
+            "p(99)": 166.06742999999972,
+            "avg": 108.55651562500002,
+            "min": 86.3862,
+            "med": 104.79150000000001,
+            "thresholds": {
+                "max>=0": false
+            }
+        },
+        "http_req_connecting": {
+            "max": 1.5782,
+            "p(90)": 0.54107,
+            "p(95)": 1.01919,
+            "p(99)": 1.2148480000000004,
+            "avg": 0.10561009316770192,
             "min": 0,
-            "med": 0,
-            "max": 22.2894,
-            "p(90)": 0.54058,
-            "p(95)": 1.0492599999999996,
-            "p(99)": 1.5549960000000003
+            "med": 0
+        },
+        "http_req_duration{kind:load}": {
+            "p(90)": 60.96161000000001,
+            "p(95)": 94.771305,
+            "p(99)": 122.372423,
+            "avg": 41.61420395833333,
+            "min": 19.5629,
+            "med": 34.2029,
+            "max": 259.5974,
+            "thresholds": {
+                "p(95)<500": false
+            }
+        },
+        "checks": {
+            "passes": 3459,
+            "fails": 0,
+            "value": 1
+        },
+        "iterations": {
+            "count": 1920,
+            "rate": 62.78651046211297
+        },
+        "http_req_duration{operation:return}": {
+            "avg": 38.54871093749998,
+            "min": 23.495,
+            "med": 31.773000000000003,
+            "max": 185.684,
+            "p(90)": 59.08719,
+            "p(95)": 64.99588499999997,
+            "p(99)": 71.20367900000001,
+            "thresholds": {
+                "max>=0": false
+            }
+        },
+        "http_req_duration{operation:list_first_page}": {
+            "p(90)": 49.5738,
+            "p(95)": 52.1587,
+            "p(99)": 56.55704,
+            "avg": 37.15023492723493,
+            "min": 24.8937,
+            "med": 32.1021,
+            "max": 192.5347,
+            "thresholds": {
+                "max>=0": false
+            }
+        },
+        "data_received": {
+            "count": 6487655,
+            "rate": 212154.80131879143
         }
     },
     "setup_data": {
+        "token": "demo:1797127112:c5c7dae250e15040b6b73d85c927a9eb892a4d448730ac6b063ca722224dc3f0",
         "total": 75000,
         "middlePage": 1875,
         "pool": [
@@ -1360,7 +1232,135 @@
             73371,
             73368,
             73367
-        ],
-        "token": "demo:1795026059:7501c0471510edc0c69a37680bd47d7fa8357e87dd96ec73202492ddbcc5b9fb"
+        ]
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {
+            "setup": {
+                "name": "setup",
+                "path": "::setup",
+                "id": "5c0f8025f7e0b6654089e5b00e950f1a",
+                "groups": {},
+                "checks": {
+                    "вход: status 200": {
+                        "path": "::setup::вход: status 200",
+                        "id": "d5f47d9bc3d908fd2ad9ca0ce44adeb5",
+                        "passes": 1,
+                        "fails": 0,
+                        "name": "вход: status 200"
+                    },
+                    "вход: есть токен": {
+                        "name": "вход: есть токен",
+                        "path": "::setup::вход: есть токен",
+                        "id": "81abbed0062baf374c6d0147f9e09f18",
+                        "passes": 1,
+                        "fails": 0
+                    }
+                }
+            }
+        },
+        "checks": {
+            "list_first_page: status 200": {
+                "name": "list_first_page: status 200",
+                "path": "::list_first_page: status 200",
+                "id": "6ee37e79bd7ce30eb915d1e11ab1acab",
+                "passes": 481,
+                "fails": 0
+            },
+            "list_first_page: есть список и общее число": {
+                "name": "list_first_page: есть список и общее число",
+                "path": "::list_first_page: есть список и общее число",
+                "id": "6f8c26ebadc0217a47b934db69fc463a",
+                "passes": 481,
+                "fails": 0
+            },
+            "list_overdue: status 200": {
+                "path": "::list_overdue: status 200",
+                "id": "bf7f8d06e70e7f5b80f4527e06460f26",
+                "passes": 288,
+                "fails": 0,
+                "name": "list_overdue: status 200"
+            },
+            "list_overdue: есть список и общее число": {
+                "name": "list_overdue: есть список и общее число",
+                "path": "::list_overdue: есть список и общее число",
+                "id": "e049fca2fde004640b738af465d99bb8",
+                "passes": 288,
+                "fails": 0
+            },
+            "loan_card: status 200": {
+                "name": "loan_card: status 200",
+                "path": "::loan_card: status 200",
+                "id": "07d193c292985c6b0fc5d7180930858a",
+                "passes": 385,
+                "fails": 0
+            },
+            "loan_card: карточка нужной выдачи со связанными записями": {
+                "id": "5cc150170d0704394635b8036c69e6eb",
+                "passes": 385,
+                "fails": 0,
+                "name": "loan_card: карточка нужной выдачи со связанными записями",
+                "path": "::loan_card: карточка нужной выдачи со связанными записями"
+            },
+            "list_by_reader: status 200": {
+                "path": "::list_by_reader: status 200",
+                "id": "93799a2f8785d509de3ff7308b186c99",
+                "passes": 191,
+                "fails": 0,
+                "name": "list_by_reader: status 200"
+            },
+            "list_by_reader: есть список и общее число": {
+                "id": "a2ba6a0d9899dfc00c9bdff3e88c2ccf",
+                "passes": 191,
+                "fails": 0,
+                "name": "list_by_reader: есть список и общее число",
+                "path": "::list_by_reader: есть список и общее число"
+            },
+            "return: 200 с закрытой выдачей или 409 по правилу": {
+                "name": "return: 200 с закрытой выдачей или 409 по правилу",
+                "path": "::return: 200 с закрытой выдачей или 409 по правилу",
+                "id": "17aa0437f70ef87f1e1d6099d6b274f7",
+                "passes": 192,
+                "fails": 0
+            },
+            "issue: 201 с выдачей или 409 по правилу": {
+                "path": "::issue: 201 с выдачей или 409 по правилу",
+                "id": "8fbe725fb4fa62338c15ac79ed682d5d",
+                "passes": 191,
+                "fails": 0,
+                "name": "issue: 201 с выдачей или 409 по правилу"
+            },
+            "summary: status 200": {
+                "name": "summary: status 200",
+                "path": "::summary: status 200",
+                "id": "83c0b84a56df1e8b630e2a1e902dab90",
+                "passes": 96,
+                "fails": 0
+            },
+            "summary: счётчики и топ книг": {
+                "name": "summary: счётчики и топ книг",
+                "path": "::summary: счётчики и топ книг",
+                "id": "4746ec1c844c68f71f7eb7fa3955a548",
+                "passes": 96,
+                "fails": 0
+            },
+            "list_middle_page: status 200": {
+                "passes": 96,
+                "fails": 0,
+                "name": "list_middle_page: status 200",
+                "path": "::list_middle_page: status 200",
+                "id": "1d52bb725ab25a03d6d20a7368c82316"
+            },
+            "list_middle_page: есть список и общее число": {
+                "name": "list_middle_page: есть список и общее число",
+                "path": "::list_middle_page: есть список и общее число",
+                "id": "513bbcca9f2dcbc2f4d4c9bd72a59aa1",
+                "passes": 96,
+                "fails": 0
+            }
+        }
     }
 }

@@ -1,0 +1,74 @@
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{kind:load}
+    ✓ 'p(95)<500' p(95)=53.32ms
+
+    http_req_duration{operation:issue}
+    ✓ 'max>=0' max=0s
+
+    http_req_duration{operation:list_by_reader}
+    ✓ 'max>=0' max=0s
+
+    http_req_duration{operation:list_first_page}
+    ✓ 'max>=0' max=0s
+
+    http_req_duration{operation:list_middle_page}
+    ✓ 'max>=0' max=128.9ms
+
+    http_req_duration{operation:list_overdue}
+    ✓ 'max>=0' max=0s
+
+    http_req_duration{operation:loan_card}
+    ✓ 'max>=0' max=0s
+
+    http_req_duration{operation:return}
+    ✓ 'max>=0' max=0s
+
+    http_req_duration{operation:summary}
+    ✓ 'max>=0' max=0s
+
+    http_req_failed{kind:load}
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 7684    250.856927/s
+    checks_succeeded...: 100.00% 7684 out of 7684
+    checks_failed......: 0.00%   0 out of 7684
+
+    ✓ вход: status 200
+    ✓ вход: есть токен
+    ✓ list_middle_page: status 200
+    ✓ list_middle_page: есть список и общее число
+
+    HTTP
+    http_req_duration..................: avg=37.54ms min=4.21ms  med=37.13ms max=128.9ms p(90)=49.08ms p(95)=53.5ms  p(99)=68.41ms
+      { expected_response:true }.......: avg=37.54ms min=4.21ms  med=37.13ms max=128.9ms p(90)=49.08ms p(95)=53.5ms  p(99)=68.41ms
+      { kind:load }....................: avg=37.51ms min=17.17ms med=37.09ms max=128.9ms p(90)=48.97ms p(95)=53.32ms p(99)=68.42ms
+      { operation:issue }..............: avg=0s      min=0s      med=0s      max=0s      p(90)=0s      p(95)=0s      p(99)=0s     
+      { operation:list_by_reader }.....: avg=0s      min=0s      med=0s      max=0s      p(90)=0s      p(95)=0s      p(99)=0s     
+      { operation:list_first_page }....: avg=0s      min=0s      med=0s      max=0s      p(90)=0s      p(95)=0s      p(99)=0s     
+      { operation:list_middle_page }...: avg=37.51ms min=17.17ms med=37.09ms max=128.9ms p(90)=48.97ms p(95)=53.32ms p(99)=68.42ms
+      { operation:list_overdue }.......: avg=0s      min=0s      med=0s      max=0s      p(90)=0s      p(95)=0s      p(99)=0s     
+      { operation:loan_card }..........: avg=0s      min=0s      med=0s      max=0s      p(90)=0s      p(95)=0s      p(99)=0s     
+      { operation:return }.............: avg=0s      min=0s      med=0s      max=0s      p(90)=0s      p(95)=0s      p(99)=0s     
+      { operation:summary }............: avg=0s      min=0s      med=0s      max=0s      p(90)=0s      p(95)=0s      p(99)=0s     
+    http_req_failed....................: 0.00%  0 out of 3853
+      { kind:load }....................: 0.00%  0 out of 3841
+    http_reqs..........................: 3853   125.787577/s
+
+    EXECUTION
+    iteration_duration.................: avg=37.96ms min=17.17ms med=37.45ms max=128.9ms p(90)=49.64ms p(95)=54.19ms p(99)=70.64ms
+    iterations.........................: 3841   125.395817/s
+    vus................................: 6      min=3         max=12 
+    vus_max............................: 512    min=512       max=512
+
+    NETWORK
+    data_received......................: 21 MB  670 kB/s
+    data_sent..........................: 898 kB 29 kB/s
+
+
+
