@@ -4,3 +4,5 @@ psycopg[binary]==3.2.9
 python-dotenv==1.1.1
 pytest==8.4.1
 httpx==0.28.1
+boto3==1.44.23
+pillow==13.0.0

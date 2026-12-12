@@ -35,3 +35,10 @@ SECRET_KEY = os.getenv("SECRET_KEY", "changeme")
 TOKEN_TTL_SECONDS = 8 * 60 * 60 
 
 APP_TODAY = os.getenv("APP_TODAY", "").strip()
+
+# ДЗ 3. Объектное хранилище обложек (S3-совместимое, MinIO).
+S3_ENDPOINT = os.getenv("S3_ENDPOINT", "http://localhost:9000")
+S3_ACCESS_KEY = os.getenv("S3_ACCESS_KEY", "minioadmin")
+S3_SECRET_KEY = os.getenv("S3_SECRET_KEY", "minioadmin")
+# Имя бакета: строчные буквы, цифры и дефисы (подчёркивания в именах бакетов нельзя).
+S3_BUCKET = os.getenv("S3_BUCKET", PREFIX.replace("_", "-") + "-covers")

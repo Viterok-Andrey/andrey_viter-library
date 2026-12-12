@@ -123,3 +123,22 @@
     python -m load.profile --rate 32 --duration 40
 
 Результаты сохраняются в `load/results/`.
+## ДЗ 3. Индексы, запрос страницы и обложки в объектном хранилище
+
+**База данных.** Журнал выдач читался сортировкой всей таблицы, а читатели, экземпляры и книги
+присоединялись ко всем строкам до нужной страницы. Добавлены индексы `loan_issued_idx` и
+`loan_reader_idx` (`db/schema.sql`), а запрос страницы (`PAGE_SELECT` в `app/repository.py`)
+сначала выбирает по индексу 20 номеров выдач и только к ним присоединяет остальные таблицы.
+Ответ API не изменился. Планы запросов: `scripts/explain_before.sql`, `scripts/explain_after.sql`;
+один вызов операции с контрольной суммой: `python -m scripts.one_call`.
+
+**Обложки книг.** `GET /api/books/{id}/cover` отдаёт файл, `PUT /api/books/{id}/cover` загружает новый
+(`image/png`, `image/jpeg`, `image/webp`, до 5 МБ) сразу в хранилище. Если у книги есть ключ
+`book.cover_key`, байты читаются из S3-совместимого хранилища (MinIO, сервис `storage` в
+`docker-compose.yml`, панель на порту 9001), иначе из столбца `book.cover` в PostgreSQL.
+
+    docker compose up -d storage                    # хранилище
+    python -m scripts.seed_covers                   # тестовые обложки в PostgreSQL (исходный способ)
+    python -m scripts.cover_report                  # скачивание и объёмы до переноса
+    python -m scripts.migrate_covers --vacuum-full  # перенос в хранилище с проверкой SHA-256
+    python -m scripts.cover_report                  # то же после переноса

@@ -171,6 +171,30 @@ def return_loan(conn, loan_id: int):
     execute(conn, "UPDATE loan SET returned_at = %s, fine = %s WHERE id = %s", (today, fine, loan_id))
     return get_loan(conn, loan_id)
 
+# --- Обложки книг (ДЗ 3) ---------------------------------------------------------
+
+def get_cover(conn, book_id: int) -> dict:
+    """Где лежит обложка: сами байты в базе (cover) или ключ объекта в хранилище (cover_key).
+
+    Бросает NotFound, если книги нет.
+    """
+    row = fetch_one(
+        conn, "SELECT cover, cover_type, cover_key FROM book WHERE id = %s", (book_id,)
+    )
+    if row is None:
+        raise NotFound("книга не найдена")
+    return row
+
+
+def set_cover_key(conn, book_id: int, key: str, content_type: str) -> None:
+    """Запоминает ключ объекта и освобождает байты обложки в базе."""
+    execute(
+        conn,
+        "UPDATE book SET cover_key = %s, cover_type = %s, cover = NULL WHERE id = %s",
+        (key, content_type, book_id),
+    )
+
+
 #Для гипотезы 2
 def get_summary(conn) -> dict:
     """Сводка по всем данным: сколько экземпляров на руках, сколько просрочено, топ книг."""

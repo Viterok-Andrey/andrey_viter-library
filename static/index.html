@@ -29,6 +29,7 @@
   dl { display: grid; grid-template-columns: 180px 1fr; gap: 4px 12px; margin: 0; }
   dt { color: #666; }
   dd { margin: 0; }
+  #card-cover { float: right; max-width: 150px; margin-left: 16px; border: 1px solid #ddd; }
 </style>
 </head>
 <body>
@@ -240,7 +241,7 @@ async function loadLoans() {
 async function openCard(id) {
   try {
     const loan = await api("GET", "/api/loans/" + id);
-    $("card-body").innerHTML = `<dl>
+    $("card-body").innerHTML = `<img id="card-cover" alt="" class="hidden"><dl>
       <dt>Номер выдачи</dt><dd>${loan.id}</dd>
       <dt>Статус</dt><dd class="status-${loan.status}">${STATUS_NAMES[loan.status]}</dd>
       <dt>Выдана</dt><dd>${esc(loan.issued_at)}</dd>
@@ -253,9 +254,24 @@ async function openCard(id) {
     </dl>`;
     $("card").classList.remove("hidden");
     $("card").scrollIntoView();
+    showCover(loan.book.id);
   } catch (e) {
     $("loans-error").textContent = e.message;
   }
+}
+
+// Обложка книги (ДЗ 3). Картинке нельзя передать токен в заголовке, поэтому файл
+// запрашивается через fetch с токеном и показывается из временной ссылки.
+async function showCover(bookId) {
+  const image = $("card-cover");
+  try {
+    const response = await fetch("/api/books/" + bookId + "/cover", {
+      headers: { "Authorization": "Bearer " + token },
+    });
+    if (!response.ok) return;                       // у книги нет обложки: картинка скрыта
+    image.src = URL.createObjectURL(await response.blob());
+    image.classList.remove("hidden");
+  } catch (e) { /* обложка необязательна */ }
 }
 
 // --- Экран 3: сводка ---

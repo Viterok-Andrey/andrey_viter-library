@@ -12,9 +12,12 @@ CREATE TABLE reader (
 
 
 CREATE TABLE book (
-    id      SERIAL PRIMARY KEY,
-    title   TEXT NOT NULL,
-    author  TEXT NOT NULL
+    id         SERIAL PRIMARY KEY,
+    title      TEXT NOT NULL,
+    author     TEXT NOT NULL,
+    cover      BYTEA,   -- ДЗ 3. Обложка внутри базы (исходный способ хранения)
+    cover_type TEXT,    -- тип файла, например image/png
+    cover_key  TEXT     -- ключ объекта в хранилище (после переноса файла)
 );
 
 

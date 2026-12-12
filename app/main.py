@@ -3,9 +3,10 @@ from pathlib import Path
 from typing import Literal
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
+from starlette.concurrency import run_in_threadpool
 
-from app import auth, repository
+from app import auth, repository, storage
 from app.auth import current_user
 from app.db import connect, start_stats
 from app.rules import LoanError
@@ -97,6 +98,52 @@ def issue_loan(body: IssueRequest, user: str = Depends(current_user)):
 def return_loan(loan_id: int, user: str = Depends(current_user)):
     with connect() as conn:
         return repository.return_loan(conn, loan_id)
+
+
+# --- Обложки книг (ДЗ 3) ---------------------------------------------------------
+
+COVER_TYPES = {"image/png": "png", "image/jpeg": "jpg", "image/webp": "webp"}
+COVER_MAX_BYTES = 5 * 1024 * 1024
+
+
+@app.get("/api/books/{book_id}/cover")
+def get_book_cover(book_id: int, user: str = Depends(current_user)):
+    """Отдаёт обложку. Если у книги есть ключ объекта, байты читаются из хранилища,
+    иначе из столбца cover в PostgreSQL."""
+    with connect() as conn:
+        row = repository.get_cover(conn, book_id)
+    if row["cover_key"]:
+        try:
+            data = storage.get(row["cover_key"])
+        except storage.ObjectNotFound:
+            raise HTTPException(status_code=404, detail="объект не найден в хранилище")
+    elif row["cover"] is not None:
+        data = bytes(row["cover"])
+    else:
+        raise HTTPException(status_code=404, detail="у книги нет обложки")
+    return Response(content=data, media_type=row["cover_type"] or "application/octet-stream")
+
+
+def _store_cover(book_id: int, data: bytes, content_type: str) -> str:
+    with connect() as conn:
+        repository.get_cover(conn, book_id)          # 404, если книги нет
+        key = f"covers/{book_id}.{COVER_TYPES[content_type]}"
+        storage.put(key, data, content_type)
+        repository.set_cover_key(conn, book_id, key, content_type)
+    return key
+
+
+@app.put("/api/books/{book_id}/cover", status_code=204)
+async def put_book_cover(book_id: int, request: Request, user: str = Depends(current_user)):
+    """Загружает новую обложку сразу в объектное хранилище; в карточке книги остаётся только ключ."""
+    content_type = request.headers.get("content-type", "").split(";")[0].strip().lower()
+    if content_type not in COVER_TYPES:
+        raise HTTPException(status_code=415, detail="нужен файл image/png, image/jpeg или image/webp")
+    data = await request.body()
+    if not data or len(data) > COVER_MAX_BYTES:
+        raise HTTPException(status_code=413, detail="размер файла от 1 байта до 5 МБ")
+    await run_in_threadpool(_store_cover, book_id, data, content_type)
+    return Response(status_code=204)
 
 
 @app.get("/api/summary")
