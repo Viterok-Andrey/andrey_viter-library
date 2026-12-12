@@ -143,6 +143,12 @@ def main() -> None:
             )
             print(f"  на руках: {on_hands}, из них просрочено на {REF_DATE}: {cur.fetchone()['n']}")
 
+    # ДЗ 3. Очистка после загрузки: карта видимости готова для индексов, а автоочистка не стартует
+    # посреди испытания. VACUUM нельзя выполнять внутри транзакции.
+    with connect() as conn:
+        conn.autocommit = True
+        conn.execute("VACUUM (ANALYZE) loan")
+
 
 if __name__ == "__main__":
     main()

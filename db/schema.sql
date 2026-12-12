@@ -34,3 +34,9 @@ CREATE TABLE loan (
     returned_at DATE,                           
     fine        NUMERIC(10, 2) NOT NULL DEFAULT 0   
 );
+
+-- ДЗ 3. Индексы под списки выдач.
+-- Страница журнала: порядок «сначала новые» берётся из индекса, а не сортировкой всей таблицы.
+CREATE INDEX loan_issued_idx ON loan (issued_at DESC, id DESC);
+-- Выдачи одного читателя: отбор по читателю и тот же порядок.
+CREATE INDEX loan_reader_idx ON loan (reader_id, issued_at DESC, id DESC);

@@ -23,6 +23,27 @@ LOAN_SELECT = """
     JOIN book b ON b.id = c.book_id
 """
 
+# ДЗ 3. Страница журнала. Раньше читатели, экземпляры и книги присоединялись ко всем строкам,
+# которые стоят до нужной страницы (OFFSET), и только потом лишнее отбрасывалось. Теперь по индексу
+# выбираются номера выдач одной страницы, и соединения выполняются только для этих строк.
+PAGE_SELECT = """
+    SELECT l.id, l.issued_at, l.due_date, l.returned_at, l.fine,
+           r.id AS reader_id, r.full_name, r.card_number,
+           c.id AS copy_id, c.inventory_number,
+           b.id AS book_id, b.title, b.author
+    FROM (
+        SELECT l.id FROM loan l
+        WHERE {where_sql}
+        ORDER BY l.issued_at DESC, l.id DESC
+        LIMIT %s OFFSET %s
+    ) p
+    JOIN loan l ON l.id = p.id
+    JOIN reader r ON r.id = l.reader_id
+    JOIN book_copy c ON c.id = l.copy_id
+    JOIN book b ON b.id = c.book_id
+    ORDER BY l.issued_at DESC, l.id DESC
+"""
+
 STATUS_FILTERS = {
     "all": ("TRUE", False),
     "on_hands": ("l.returned_at IS NULL", False),
@@ -74,7 +95,7 @@ def list_loans(conn, page: int, size: int, status: str, reader_id=None) -> dict:
     total = fetch_one(conn, f"SELECT count(*) AS n FROM loan l WHERE {where_sql}", params)["n"]
     rows = fetch_all(
         conn,
-        f"{LOAN_SELECT} WHERE {where_sql} ORDER BY l.issued_at DESC, l.id DESC LIMIT %s OFFSET %s",
+        PAGE_SELECT.format(where_sql=where_sql),
         params + [size, (page - 1) * size],
     )
     items = []
